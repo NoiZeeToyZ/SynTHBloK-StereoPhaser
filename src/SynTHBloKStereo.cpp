@@ -956,6 +956,7 @@ struct SynTHBloKStereoWidget : ModuleWidget {
         // Panel polish (Nov 29 2026): VCV screw spots + NoiZee ToYz lettering on the bottom rail
         addStdScrews(this);
         addNztFooter(this);
+        addOutPlate(this, 36.4f, 108.9f, 57.6f, 122.3f);   // audio outs L / R (polish Nov 29 2026)
 
 addParam(createParamCentered<Trimpot>(mm2px(Vec(47.f, 99.0f)), module, SynTHBloKStereo::MIX_PARAM));
 addInput(createInputCentered<BlackJack>(mm2px(Vec(9.004f, 18.770f)), module, SynTHBloKStereo::MAIN_IN_INPUT));
@@ -980,8 +981,8 @@ addInput(createInputCentered<BlackJack>(mm2px(Vec(47.f, 81.7f)), module, SynTHBl
 
 addParam(createParamCentered<RoundBlackKnob>(mm2px(Vec(30.48f, 99.0f)), module, SynTHBloKStereo::OUT_LEVEL_PARAM));
 
-addOutput(createOutputCentered<BlackJack>(mm2px(Vec(14.f, 114.4f)), module, SynTHBloKStereo::L_OUT_OUTPUT));
-addOutput(createOutputCentered<BlackJack>(mm2px(Vec(30.48f, 114.4f)), module, SynTHBloKStereo::R_OUT_OUTPUT));
+addOutput(createOutputCentered<BlackJack>(mm2px(Vec(42.f, 113.6f)), module, SynTHBloKStereo::L_OUT_OUTPUT));
+addOutput(createOutputCentered<BlackJack>(mm2px(Vec(52.f, 113.6f)), module, SynTHBloKStereo::R_OUT_OUTPUT));
 
 
 // tiny knob LEDs (position + CV) and jack signal LEDs
@@ -993,8 +994,8 @@ addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(30.48f, 77.
 addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(47.f, 77.4f)), module, SynTHBloKStereo::KNOB_LED + 5 * 3));
 addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(30.48f, 110.0f)), module, SynTHBloKStereo::KNOB_LED + 6 * 3));
 addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(9.004f, 26.6f)), module, SynTHBloKStereo::IO_LED + 0 * 3));
-addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(14.f, 122.1f)), module, SynTHBloKStereo::IO_LED + 2 * 3));
-addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(30.48f, 122.1f)), module, SynTHBloKStereo::IO_LED + 3 * 3));
+addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(42.f, 121.3f)), module, SynTHBloKStereo::IO_LED + 2 * 3));
+addChild(createLightCentered<TinyLight<RedGreenBlueLight>>(mm2px(Vec(52.f, 121.3f)), module, SynTHBloKStereo::IO_LED + 3 * 3));
 
 if (module) {
 auto* analyzer = new HybridStereoAnalyzer(module);

@@ -956,30 +956,31 @@ struct SynTHBloKStereoWidget : ModuleWidget {
         // Panel polish (Nov 29 2026): VCV screw spots + NoiZee ToYz lettering on the bottom rail
         addStdScrews(this);
         addNztFooter(this);
+        addLightSwap(this, "res/SynTHBloKStereo.svg");   // LIGHT PANEL (Dec 5 2026): the menu's light face
         addOutPlate(this, 36.4f, 108.9f, 57.6f, 122.3f);   // audio outs L / R (polish Nov 29 2026)
 
-addParam(createParamCentered<Trimpot>(mm2px(Vec(47.f, 99.0f)), module, SynTHBloKStereo::MIX_PARAM));
+addParam(createParamCentered<NztGK_T>(mm2px(Vec(47.f, 99.0f)), module, SynTHBloKStereo::MIX_PARAM));
 addInput(createInputCentered<BlackJack>(mm2px(Vec(9.004f, 18.770f)), module, SynTHBloKStereo::MAIN_IN_INPUT));
 
-addParam(createParamCentered<RoundBlackKnob>(mm2px(Vec(30.48f, 38.949f)), module, SynTHBloKStereo::WIDTH_PARAM));
+addParam(createParamCentered<NztGK_M>(mm2px(Vec(30.48f, 38.949f)), module, SynTHBloKStereo::WIDTH_PARAM));
 addInput(createInputCentered<BlackJack>(mm2px(Vec(30.48f, 53.0f)), module, SynTHBloKStereo::WIDTH_CV_INPUT));
 
-addParam(createParamCentered<RoundBlackKnob>(mm2px(Vec(9.004f, 35.666f)), module, SynTHBloKStereo::TILT_PARAM));
+addParam(createParamCentered<NztGK_M>(mm2px(Vec(9.004f, 35.666f)), module, SynTHBloKStereo::TILT_PARAM));
 addInput(createInputCentered<BlackJack>(mm2px(Vec(9.004f, 51.8f)), module, SynTHBloKStereo::TILT_CV_INPUT));
 
-addParam(createParamCentered<RoundBlackKnob>(mm2px(Vec(51.426f, 35.666f)), module, SynTHBloKStereo::AIR_PARAM));
+addParam(createParamCentered<NztGK_M>(mm2px(Vec(51.426f, 35.666f)), module, SynTHBloKStereo::AIR_PARAM));
 addInput(createInputCentered<BlackJack>(mm2px(Vec(51.426f, 51.8f)), module, SynTHBloKStereo::AIR_CV_INPUT));
 
-addParam(createParamCentered<RoundBlackKnob>(mm2px(Vec(14.f, 67.5f)), module, SynTHBloKStereo::GLUE_PARAM));
+addParam(createParamCentered<NztGK_M>(mm2px(Vec(14.f, 67.5f)), module, SynTHBloKStereo::GLUE_PARAM));
 addInput(createInputCentered<BlackJack>(mm2px(Vec(14.f, 81.7f)), module, SynTHBloKStereo::GLUE_CV_INPUT));
 
-addParam(createParamCentered<RoundBlackKnob>(mm2px(Vec(30.48f, 67.5f)), module, SynTHBloKStereo::PUNCH_PARAM));
+addParam(createParamCentered<NztGK_M>(mm2px(Vec(30.48f, 67.5f)), module, SynTHBloKStereo::PUNCH_PARAM));
 addInput(createInputCentered<BlackJack>(mm2px(Vec(30.48f, 81.7f)), module, SynTHBloKStereo::PUNCH_CV_INPUT));
 
-addParam(createParamCentered<RoundBlackKnob>(mm2px(Vec(47.f, 67.5f)), module, SynTHBloKStereo::CLIP_PARAM));
+addParam(createParamCentered<NztGK_M>(mm2px(Vec(47.f, 67.5f)), module, SynTHBloKStereo::CLIP_PARAM));
 addInput(createInputCentered<BlackJack>(mm2px(Vec(47.f, 81.7f)), module, SynTHBloKStereo::CLIP_CV_INPUT));
 
-addParam(createParamCentered<RoundBlackKnob>(mm2px(Vec(30.48f, 99.0f)), module, SynTHBloKStereo::OUT_LEVEL_PARAM));
+addParam(createParamCentered<NztGK_M>(mm2px(Vec(30.48f, 99.0f)), module, SynTHBloKStereo::OUT_LEVEL_PARAM));
 
 addOutput(createOutputCentered<BlackJack>(mm2px(Vec(42.f, 113.6f)), module, SynTHBloKStereo::L_OUT_OUTPUT));
 addOutput(createOutputCentered<BlackJack>(mm2px(Vec(52.f, 113.6f)), module, SynTHBloKStereo::R_OUT_OUTPUT));
@@ -1005,7 +1006,8 @@ addChild(analyzer);
 }
 
     }
+    void appendContextMenu(Menu* menu) override { addLightMenu(menu, module); }   // LIGHT PANEL (Dec 5 2026)
 };
 
 Model* modelSynTHBloKStereo =
-    createModel<SynTHBloKStereo, SynTHBloKStereoWidget>("Stereo");
+    createModel<WithLight<SynTHBloKStereo>, SynTHBloKStereoWidget>("Stereo");

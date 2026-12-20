@@ -8,7 +8,28 @@ A free VCV Rack 2 module by **NoiZee ToyZ**, part of **[SynTHBloK](https://githu
 
 <img src="images/Stereo.png" height="380" alt="Stereo Phaser in VCV Rack">
 
-Stereo shaping and bus processing in one panel: width, tilt, air, glue compression, punch and clipping, with a live analyzer for correlation, mid and side and tilt. Main input, L and R outputs.
+Takes a mono sound and gives you a wide, polished stereo one, with tone, compression and clipping along the way.
+
+## First patch
+
+1. Patch a sound into **MAIN**. It is a mono input.
+2. Patch **L** and **R** to your mixer.
+3. Turn **WIDTH** past the middle for a wider sound.
+
+## Knobs
+
+Every knob except LEVEL and MIX has its CV jack right below it.
+
+| Knob | What it does |
+|---|---|
+| **TILT** | Darker to the left, brighter to the right |
+| **WIDTH** | Mono to the left, extra wide to the right |
+| **AIR** | Adds sparkle at the top |
+| **GLUE** | Compression that holds the sound together |
+| **PUNCH** | Brings out the start of each hit |
+| **CLIP** | Clipping, from gentle to hard |
+| **LEVEL** | Output level |
+| **MIX** | Clean to processed |
 
 ## In this repo
 
